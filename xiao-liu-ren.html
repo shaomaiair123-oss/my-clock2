@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小六壬神算</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.6.12/lunar.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background-color: #f4f1ea;
+            color: #4a4a4a;
+        }
+        .wood-texture {
+            background-color: #e6dccf;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2' fill='%23dccab6' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid #d1c4b4;
+        }
+        .chinese-red {
+            color: #c0392b;
+        }
+        .input-field {
+            border: 1px solid #d1c4b4;
+            background-color: #fffcf5;
+        }
+        .gua-active {
+            border: 2px solid #c0392b;
+            background-color: #fdf2f2;
+            transform: scale(1.05);
+            transition: all 0.2s ease;
+        }
+        .gua-card {
+            border: 1px solid #d1c4b4;
+            transition: all 0.2s ease;
+        }
+        .anim-step {
+            animation: fadeIn 0.3s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .scroll-container {
+            scrollbar-width: thin;
+            scrollbar-color: #c0392b #f4f1ea;
+        }
+    </style>
+</head>
+<body class="wood-texture min-h-screen p-4 flex flex-col items-center">
+
+    <!-- Top Navigation Tabs -->
+    <div class="w-full max-w-2xl mt-4 mb-6 flex justify-center border-b border-[#d1c4b4]">
+        <div class="flex space-x-8">
+            <a href="index.html" class="pb-2 text-lg font-bold text-gray-400 hover:text-red-800 transition">干支计时</a>
+            <a href="xiao-liu-ren.html" class="pb-2 text-lg font-bold chinese-red border-b-2 border-[#c0392b]">小六壬神算</a>
+        </div>
+    </div>
+
+    <div class="card w-full max-w-2xl p-8 rounded-lg mb-8">
+        <h1 class="text-3xl font-bold text-center mb-2 chinese-red">小六壬神算</h1>
+        <p class="text-center text-gray-600 mb-8 text-sm">顺数乾坤 · 掐指吉凶</p>
+
+        <div class="space-y-6 mb-8">
+            <!-- Problem Section -->
+            <div class="bg-[#fdfbf7] p-4 rounded border border-[#d1c4b4]">
+                <h3 class="font-bold text-gray-700 mb-3 flex items-center">
+                    <span class="w-2 h-2 bg-yellow-600 rounded-full mr-2"></span>
+                    占卜问题
+                </h3>
+                <div class="flex items-center space-x-2">
+                    <input type="text" id="divine-question" placeholder="输入你想问的事（如：面试、求财）" class="input-field shadow appearance-none rounded flex-grow py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                    <span class="text-gray-600 font-bold whitespace-nowrap">好不好？</span>
+                </div>
+            </div>
+
+            <!-- Birth Time Section -->
+            <div class="bg-[#fdfbf7] p-4 rounded border border-[#d1c4b4]">
+                <h3 class="font-bold text-gray-700 mb-3 flex items-center">
+                    <span class="w-2 h-2 bg-red-800 rounded-full mr-2"></span>
+                    出生日期时间 (本命)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-600 text-xs font-bold mb-1" for="birth-date">公历日期</label>
+                        <input type="date" id="birth-date" class="input-field shadow appearance-none rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                    </div>
+                    <div>
+                        <label class="block text-gray-600 text-xs font-bold mb-1" for="birth-time">公历时间</label>
+                        <div class="relative">
+                            <select id="birth-time" class="input-field shadow appearance-none rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline pr-8">
+                                <!-- Generated by JS -->
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="birth-gz-info" class="mt-3 text-xs text-red-800 font-bold hidden opacity-60">
+                    <!-- GanZhi info here -->
+                </div>
+            </div>
+
+            <!-- Target Time Section -->
+            <div class="bg-[#fdfbf7] p-4 rounded border border-[#d1c4b4]">
+                <h3 class="font-bold text-gray-700 mb-3 flex items-center">
+                    <span class="w-2 h-2 bg-blue-800 rounded-full mr-2"></span>
+                    选择推算时间 (占时)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-600 text-xs font-bold mb-1" for="target-date">公历日期</label>
+                        <input type="date" id="target-date" class="input-field shadow appearance-none rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                    </div>
+                    <div>
+                        <label class="block text-gray-600 text-xs font-bold mb-1" for="target-time">公历时间</label>
+                        <div class="relative">
+                            <select id="target-time" class="input-field shadow appearance-none rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline pr-8">
+                                <!-- Generated by JS -->
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="target-gz-info" class="mt-3 text-xs text-blue-800 font-bold hidden opacity-60">
+                    <!-- GanZhi info here -->
+                </div>
+            </div>
+        </div>
+
+        <button onclick="startDivine()" id="divine-btn" class="w-full bg-[#c0392b] text-white py-4 rounded-lg font-bold text-xl hover:bg-red-700 transition shadow-lg mb-8">
+            开始占卜
+        </button>
+
+        <!-- 6 Gua Display -->
+        <div class="grid grid-cols-3 gap-3 mb-4" id="gua-grid">
+            <div class="gua-card p-3 rounded text-center" data-index="0">
+                <div class="font-bold text-lg">大安</div>
+                <div class="text-[10px] text-gray-500">1</div>
+            </div>
+            <div class="gua-card p-3 rounded text-center" data-index="1">
+                <div class="font-bold text-lg">留连</div>
+                <div class="text-[10px] text-gray-500">2</div>
+            </div>
+            <div class="gua-card p-3 rounded text-center" data-index="2">
+                <div class="font-bold text-lg">速喜</div>
+                <div class="text-[10px] text-gray-500">3</div>
+            </div>
+            <div class="gua-card p-3 rounded text-center" data-index="3">
+                <div class="font-bold text-lg">赤口</div>
+                <div class="text-[10px] text-gray-500">4</div>
+            </div>
+            <div class="gua-card p-3 rounded text-center" data-index="4">
+                <div class="font-bold text-lg">小吉</div>
+                <div class="text-[10px] text-gray-500">5</div>
+            </div>
+            <div class="gua-card p-3 rounded text-center" data-index="5">
+                <div class="font-bold text-lg">空亡</div>
+                <div class="text-[10px] text-gray-500">6</div>
+            </div>
+        </div>
+
+        <!-- Animation/Process Section -->
+        <div id="process-log" class="hidden bg-gray-50 p-4 rounded border border-gray-200 mb-6 h-40 overflow-y-auto scroll-container">
+            <div class="text-xs text-gray-400 mb-2 border-b pb-1">推算过程记录...</div>
+            <div id="log-content" class="space-y-1"></div>
+        </div>
+
+        <div id="result-container" class="hidden">
+            <div class="bg-[#fffcf5] p-6 rounded border-2 border-[#c0392b] mb-6 shadow-inner relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-2 opacity-10 pointer-events-none">
+                    <svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                </div>
+                
+                <div class="text-center mb-6">
+                    <div id="res-question-ref" class="text-gray-500 text-sm italic mb-2"></div>
+                    <span class="text-gray-400 text-xs tracking-widest uppercase">最终占卜结果</span>
+                    <h2 id="result-name" class="text-5xl font-bold chinese-red mt-2"></h2>
+                    <div id="result-omen" class="inline-block px-3 py-1 bg-red-100 text-red-800 rounded-full text-xs font-bold mt-2"></div>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Three-part Interpretation -->
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="bg-white p-3 rounded border border-gray-100 shadow-sm">
+                            <span class="text-[10px] text-red-800 font-bold block mb-1">【结果判断倾向】</span>
+                            <p id="res-tendency" class="text-gray-800 text-sm leading-relaxed"></p>
+                        </div>
+                        <div class="bg-white p-3 rounded border border-gray-100 shadow-sm">
+                            <span class="text-[10px] text-red-800 font-bold block mb-1">【当前状态描述】</span>
+                            <p id="res-status" class="text-gray-800 text-sm leading-relaxed"></p>
+                        </div>
+                        <div class="bg-white p-3 rounded border border-gray-100 shadow-sm">
+                            <span class="text-[10px] text-red-800 font-bold block mb-1">【行动建议】</span>
+                            <p id="res-advice" class="text-gray-800 text-sm leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-dashed border-[#d1c4b4] pt-4">
+                        <p id="result-desc" class="text-gray-600 text-xs leading-relaxed italic text-center px-4"></p>
+                        <p id="result-poem" class="text-gray-400 text-[10px] text-center mt-3"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="toggleProcess()" class="w-full text-xs text-gray-400 hover:text-red-800 transition py-2 underline">
+                查看推算详细过程
+            </button>
+        </div>
+        
+        <div id="empty-state" class="text-center py-10 text-gray-400">
+            静心思考您的问题，点击下方按钮开始
+        </div>
+    </div>
+
+    <script>
+        const guaData = [
+            {
+                name: "大安", omen: "偏吉",
+                tendency: "整体偏稳妥、可行性较高",
+                status: "事情处于相对稳定阶段，外部干扰较少",
+                advice: "保持原计划推进，避免多余变动",
+                desc: "大安事事昌，求财在坤方。失物去不远，宅舍保安康。",
+                poem: "身不动时，五行属木，方位东方。大安主吉，求谋有望。"
+            },
+            {
+                name: "留连", omen: "偏滞",
+                tendency: "结果未明朗，容易拖延",
+                status: "事情卡在中间状态，进展缓慢",
+                advice: "暂缓决定，耐心观察，避免催促",
+                desc: "留连事难成，求谋日未明。官事只宜缓，去者未回程。",
+                poem: "卒未归时，五行属水，方位南方。留连主延迟、纠缠。"
+            },
+            {
+                name: "速喜", omen: "偏吉",
+                tendency: "有积极信号，变化较快",
+                status: "事情可能迎来转机或好消息",
+                advice: "顺势而为，及时把握机会",
+                desc: "速喜喜来临，求财向南行。失物申未午，逢人路上寻。",
+                poem: "人便至时，五行属火，方位南方。速喜主喜事在即。"
+            },
+            {
+                name: "赤口", omen: "偏凶",
+                tendency: "存在冲突或风险",
+                status: "外部意见不一，容易产生争执",
+                advice: "谨慎沟通，避免正面冲突",
+                desc: "赤口主口舌，官非切宜防。失物急去讨，行人有惊慌。",
+                poem: "官事凶时，五行属金，方位西方。赤口主争执、口舌。"
+            },
+            {
+                name: "小吉", omen: "中吉",
+                tendency: "结果尚可，但收益有限",
+                status: "事情能推进，但难有突破",
+                advice: "务实处理，降低预期",
+                desc: "小吉最吉昌，路上好商量。阴人来报喜，失物在坤方。",
+                poem: "人来喜时，五行属土，方位中央。小吉主事事顺利。"
+            },
+            {
+                name: "空亡", omen: "偏虚",
+                tendency: "结果不稳定，难以落定",
+                status: "条件尚未成熟，变量较多",
+                advice: "不宜强求，等待时机变化",
+                desc: "空亡事不远，阴人少乖张。求财无利益，行人有灾殃。",
+                poem: "音信稀时，五行属土，方位北方。空亡主大凶、落空。"
+            }
+        ];
+
+        const shichen = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+        const shichenMap = {
+            "子": 1, "丑": 2, "寅": 3, "卯": 4, "辰": 5, "巳": 6,
+            "午": 7, "未": 8, "申": 9, "酉": 10, "戌": 11, "亥": 12
+        };
+
+        // Populate Hour Selects
+        function populateTimeSelect(selectId) {
+            const select = document.getElementById(selectId);
+            for (let i = 0; i < 24; i++) {
+                const option = document.createElement('option');
+                option.value = i;
+                const scIdx = Math.floor((i + 1) / 2) % 12;
+                option.text = `${i.toString().padStart(2, '0')}:00 (${shichen[scIdx]}时)`;
+                select.appendChild(option);
+            }
+        }
+        populateTimeSelect('birth-time');
+        populateTimeSelect('target-time');
+
+        // Set default datetimes
+        const now = new Date();
+        document.getElementById('birth-date').value = "1995-01-01";
+        document.getElementById('birth-time').value = 12;
+        document.getElementById('target-date').value = now.toISOString().slice(0, 10);
+        document.getElementById('target-time').value = now.getHours();
+
+        function getLunarInfo(dateStr, hourStr) {
+            const [year, month, day] = dateStr.split('-').map(Number);
+            const hour = parseInt(hourStr, 10);
+            const solar = Solar.fromYmdHms(year, month, day, hour, 0, 0);
+            const lunar = solar.getLunar();
+            
+            // 地支年 (立春分界)
+            const yearZhi = lunar.getYearZhi();
+            const yearVal = shichenMap[yearZhi];
+            
+            // 时辰地支
+            const hourZhi = lunar.getTimeZhi();
+            const hourVal = shichenMap[hourZhi];
+            
+            return {
+                yearVal, yearZhi,
+                month: lunar.getMonth(),
+                day: lunar.getDay(),
+                hourVal, hourZhi,
+                displayStr: `${lunar.getYearInGanZhi()}年 农历${lunar.getMonthInChinese()}月${lunar.getDayInChinese()} ${hourZhi}时`
+            };
+        }
+
+        let isAnimating = false;
+
+        async function startDivine() {
+            if (isAnimating) return;
+            
+            const question = document.getElementById('divine-question').value.trim();
+            if (!question) {
+                alert("请输入您想占卜的问题。");
+                return;
+            }
+
+            const bDate = document.getElementById('birth-date').value;
+            const bTime = document.getElementById('birth-time').value;
+            const tDate = document.getElementById('target-date').value;
+            const tTime = document.getElementById('target-time').value;
+
+            if (!bDate || !tDate) return;
+
+            isAnimating = true;
+            document.getElementById('divine-btn').disabled = true;
+            document.getElementById('divine-btn').innerText = "推算中...";
+            document.getElementById('empty-state').classList.add('hidden');
+            document.getElementById('result-container').classList.add('hidden');
+            document.getElementById('process-log').classList.remove('hidden');
+            document.getElementById('log-content').innerHTML = "";
+
+            const birth = getLunarInfo(bDate, bTime);
+            const target = getLunarInfo(tDate, tTime);
+
+            document.getElementById('birth-gz-info').innerText = birth.displayStr;
+            document.getElementById('birth-gz-info').classList.remove('hidden');
+            document.getElementById('target-gz-info').innerText = target.displayStr;
+            document.getElementById('target-gz-info').classList.remove('hidden');
+
+            const steps = [
+                { name: "本命年", val: birth.yearVal, label: `${birth.yearZhi}年` },
+                { name: "本命月", val: birth.month, label: `${birth.month}月` },
+                { name: "本命日", val: birth.day, label: `${birth.day}日` },
+                { name: "本命时", val: birth.hourVal, label: `${birth.hourZhi}时` },
+                { name: "占时年", val: target.yearVal, label: `${target.yearZhi}年` },
+                { name: "占时月", val: target.month, label: `${target.month}月` },
+                { name: "占时日", val: target.day, label: `${target.day}日` },
+                { name: "占时时", val: target.hourVal, label: `${target.hourZhi}时` }
+            ];
+
+            let currentPos = 0; // Start at index 0 (大安)
+            
+            for (const step of steps) {
+                await runStepAnimation(step, currentPos);
+                currentPos = (currentPos + step.val - 1) % 6;
+            }
+
+            showFinalResult(currentPos, question);
+            
+            isAnimating = false;
+            document.getElementById('divine-btn').disabled = false;
+            document.getElementById('divine-btn').innerText = "重新占卜";
+            document.getElementById('process-log').classList.add('hidden');
+        }
+
+        async function runStepAnimation(step, startIdx) {
+            const logContent = document.getElementById('log-content');
+            const stepEl = document.createElement('div');
+            stepEl.className = "anim-step text-[10px]";
+            stepEl.innerHTML = `<span class="text-red-800 font-bold">【${step.name} · ${step.label}】</span> 从「${guaData[startIdx].name}」顺数 ${step.val}...`;
+            logContent.appendChild(stepEl);
+            logContent.scrollTop = logContent.scrollHeight;
+
+            // Simple "ticking" animation on gua cards
+            let tempPos = startIdx;
+            for (let i = 0; i < step.val; i++) {
+                highlightGua(tempPos);
+                await sleep(Math.max(50, 300 / step.val)); // Faster for larger numbers
+                if (i < step.val - 1) {
+                    tempPos = (tempPos + 1) % 6;
+                }
+            }
+
+            const endIdx = tempPos;
+            stepEl.innerHTML += ` ➔ 停止于 <span class="chinese-red font-bold">「${guaData[endIdx].name}」</span>`;
+            await sleep(200);
+        }
+
+        function highlightGua(idx) {
+            document.querySelectorAll('.gua-card').forEach((card, i) => {
+                if (i === idx) {
+                    card.classList.add('gua-active');
+                } else {
+                    card.classList.remove('gua-active');
+                }
+            });
+        }
+
+        function showFinalResult(idx, question) {
+            const result = guaData[idx];
+            document.getElementById('res-question-ref').innerText = `关于您问的：『${question}好不好？』`;
+            document.getElementById('result-name').innerText = result.name;
+            document.getElementById('result-omen').innerText = result.omen;
+            document.getElementById('res-tendency').innerText = result.tendency;
+            document.getElementById('res-status').innerText = result.status;
+            document.getElementById('res-advice').innerText = result.advice;
+            document.getElementById('result-desc').innerText = result.desc;
+            document.getElementById('result-poem').innerText = result.poem;
+
+            document.getElementById('result-container').classList.remove('hidden');
+            highlightGua(idx);
+        }
+
+        function toggleProcess() {
+            const log = document.getElementById('process-log');
+            log.classList.toggle('hidden');
+            if (!log.classList.contains('hidden')) {
+                log.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+    </script>
+</body>
+</html>
